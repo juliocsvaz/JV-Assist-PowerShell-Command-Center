@@ -1,0 +1,38 @@
+name: PowerShell CI
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: powershell-ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  quality:
+    runs-on: windows-2025
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        shell: [powershell, pwsh]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pinned test dependencies
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $dir = Join-Path $env:RUNNER_TEMP 'jv-ci-modules'
+          New-Item -ItemType Directory -Path $dir -ErrorAction Stop | Out-Null
+          Save-Module -Name Pester -RequiredVersion 6.3.0 -Repository PSGallery -Path $dir -ErrorAction Stop
+          Save-Module -Name PSScriptAnalyzer -RequiredVersion 1.25.0 -Repository PSGallery -Path $dir -ErrorAction Stop
+      - name: Run quality gate
+        shell: ${{ matrix.shell }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:JV_CI_MODULES = Join-Path $env:RUNNER_TEMP 'jv-ci-modules'
+          if ('${{ matrix.shell }}' -eq 'powershell' -and $PSVersionTable.PSVersion.Major -ne 5) { throw 'Expected Windows PowerShell 5.1' }
+          if ('${{ matrix.shell }}' -eq 'pwsh' -and $PSVersionTable.PSVersion.Major -ne 7) { throw 'Expected PowerShell 7' }
+          & ./tools/Invoke-JVQualityGate.ps1
