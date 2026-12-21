@@ -28,11 +28,19 @@ jobs:
           New-Item -ItemType Directory -Path $dir -ErrorAction Stop | Out-Null
           Save-Module -Name Pester -RequiredVersion 6.3.0 -Repository PSGallery -Path $dir -ErrorAction Stop
           Save-Module -Name PSScriptAnalyzer -RequiredVersion 1.25.0 -Repository PSGallery -Path $dir -ErrorAction Stop
-      - name: Run quality gate
-        shell: ${{ matrix.shell }}
+      - name: Run quality gate - Windows PowerShell 5.1
+        if: matrix.shell == 'powershell'
+        shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
           $env:JV_CI_MODULES = Join-Path $env:RUNNER_TEMP 'jv-ci-modules'
-          if ('${{ matrix.shell }}' -eq 'powershell' -and $PSVersionTable.PSVersion.Major -ne 5) { throw 'Expected Windows PowerShell 5.1' }
-          if ('${{ matrix.shell }}' -eq 'pwsh' -and $PSVersionTable.PSVersion.Major -ne 7) { throw 'Expected PowerShell 7' }
+          if ($PSVersionTable.PSVersion.Major -ne 5 -or $PSVersionTable.PSVersion.Minor -ne 1) { throw 'Expected Windows PowerShell 5.1' }
+          & ./tools/Invoke-JVQualityGate.ps1
+      - name: Run quality gate - PowerShell 7
+        if: matrix.shell == 'pwsh'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:JV_CI_MODULES = Join-Path $env:RUNNER_TEMP 'jv-ci-modules'
+          if ($PSVersionTable.PSVersion.Major -ne 7) { throw 'Expected PowerShell 7' }
           & ./tools/Invoke-JVQualityGate.ps1
