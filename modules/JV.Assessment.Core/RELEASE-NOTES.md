@@ -1,0 +1,5 @@
+# 1.0.0 — validated, not published / homologado, não publicado
+Seven public functions: New-JVAssessmentRun, Write-JVLog, Export-JVCsv, Export-JVJson, New-JVFinding, New-JVHtmlReport, New-JVModuleResult.
+90/90 planned Stable executions passed on Windows on 19 December 2026; 180 across RC4 and Stable. Implementation and tests unchanged from RC4; stable manifest has no prerelease label. Final documentation repackaged 21 December 2026 without changing any PowerShell file. No production certification, Authenticode signature, measured coverage or non-Windows compatibility claim. Repository security setup and explicit publication authorization pending.
+
+90/90 execuções Stable aprovadas em Windows em 19/12/2026; 180 entre RC4 e Stable. Implementação e testes idênticos à RC4; manifesto estável sem prerelease. Documentação final reempacotada em 21/12/2026 sem alteração dos arquivos PowerShell. Sem certificação de produção, assinatura Authenticode, cobertura mensurada ou alegação de compatibilidade fora do Windows. Configuração de segurança do repositório e autorização explícita de publicação pendentes. Consulte SECURITY.md e QUALITY.md.

@@ -1,0 +1,2 @@
+* text=auto
+/modules/JV.Assessment.Core/** -text -filter -ident -working-tree-encoding
