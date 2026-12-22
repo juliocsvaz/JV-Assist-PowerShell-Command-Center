@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it."
+title: "JV Assist PowerShell Command Center"
+type: software
+authors:
+  - family-names: "Sanchez Vaz"
+    given-names: "Júlio Carlos"
+repository-code: "https://github.com/juliocsvaz/JV-Assist-PowerShell-Command-Center"
